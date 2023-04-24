@@ -7,7 +7,7 @@ Before starting you need to configure your settings. Under Settings -> Optional 
 ## Resetting your angle with a boat
 Entering a boat will reset your angle to a predictable value. By giving this angle to the bot (referred to as the **boat angle**, since it's your angle directly after entering the boat), it is able to deduce more decimals of your angle than what is give by the F3+C command. To feed the angle to the bot, you first need to press the **Indicate boat angle reset on next F3+C** hotkey, and then F3+C after entering a boat.
 
-You will now have a boat icon at the top of your Ninjabrain Bot.
+You will have a boat icon at the top of your Ninjabrain Bot.
 
 ![image](https://user-images.githubusercontent.com/8936978/234099506-1911deb5-68bf-4e6e-a988-73aa26207946.png)
 
