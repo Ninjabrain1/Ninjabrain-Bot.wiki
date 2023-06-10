@@ -1,4 +1,4 @@
-# ⚠️BOAT MEASUREMENTS ARE BANNED ON SPEEDRUN.COM⚠️
+# ⚠️Boat measurements are now banned on speedrun.com, and have been removed from Ninjabrain Bot as of version 1.4.2
 
 ExeRSolver and Sharpieman20 have been working on a new method of making more precise ender eye measurements, almost guaranteeing to hit the stronghold with one eye, which is now implemented in Ninjabrain Bot. By entering and exiting a boat the player's angle is reset to a predictable value. This allows the bot to infer more angle decimals than what is given by the F3+C command, when ender eye measurements are made. This feature relies on a macro that resizes the Minecraft window to a really tall resoultion, such as the EyeZoomMacro.
 ## Settings
