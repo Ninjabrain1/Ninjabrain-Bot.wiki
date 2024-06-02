@@ -40,7 +40,7 @@ Gets information relating to stronghold finding, such as current stronghold pred
 
 ### Response format
 
-#### Root
+**Root**
 | Name           |  Data type          | Description |
 |----------------|---------------------|-------------|
 | eyeThrows      | List[EyeThrowDto]   | List of all eye throw measurements made by the player. |
@@ -48,7 +48,7 @@ Gets information relating to stronghold finding, such as current stronghold pred
 | playerPosition | PlayerPositionDto   | The last known position of the player since the calculator was reset, or `{}` if no position has been recorded yet. |
 | predictions    | List[PredictionDto] | List of all stronghold predictions. |
 
-#### EyeThrowDto
+**EyeThrowDto**
 | Name                   |  Data type          | Description |
 |------------------------|---------------------|-------------|
 | xInOverworld           | double              | The player's x-coordinate at the time of the eye throw. |
@@ -58,7 +58,7 @@ Gets information relating to stronghold finding, such as current stronghold pred
 | correction             | double              | The manual angle corrections made by the user. |
 | error                  | double              | The angle error, assuming the top stronghold prediction is correct. Will be 0 if there is no top prediction. |
 
-#### PlayerPositionDto
+**PlayerPositionDto**
 | Name            | Data type | Description |
 |-----------------|-----------|-------------|
 | xInOverworld    | double    | The player's x-coordinate in the overworld. If the player is in the nether this will be 8x the recorded position. |
@@ -67,7 +67,7 @@ Gets information relating to stronghold finding, such as current stronghold pred
 | isInOverworld   | boolean   | `true` if the player is in the overworld, `false` otherwise |
 | isInNether      | boolean   | `true` if the player is in the nether, `false` otherwise |
 
-#### PredictionDto
+**PredictionDto**
 | Name              | Data type | Description |
 |-------------------|-----------|-------------|
 | chunkX            | int       | The x-coordinate of the stronghold prediction, in chunk coordinates. |
@@ -75,7 +75,7 @@ Gets information relating to stronghold finding, such as current stronghold pred
 | certainty         | double    | The certainty of the prediction, in the interval [0, 1]. |
 | overworldDistance | double    | The distance measured in the overworld, from the last known player position. |
 
-#### Result type
+**Result type**
 The result type field can have the following values:
 * NONE, if nothing if shown in the calculator, e.g. if it is reset.
 * TRIANGULATION, if stronghold predictions are shown.
@@ -86,11 +86,11 @@ The result type field can have the following values:
 
 ### Example request and response
 
-##### Request
+**Request**
 
 `localhost:52533/api/v1/stronghold`
 
-##### Response
+**Response**
 ```javascript
 {
     "eyeThrows": [
