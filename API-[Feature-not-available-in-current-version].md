@@ -77,12 +77,12 @@ Gets information relating to stronghold finding, such as current stronghold pred
 
 #### Result type
 The result type field can have the following values:
-* NONE, if nothing if shown in the calculator, e.g. if it is reset.
-* TRIANGULATION, if stronghold predictions are shown.
-* FAILED, if the calculator failed to determine the stronghold position.
-* BLIND, if a blind travel calculation is shown, e.g. after doing F3+C in the nether.
-* DIVINE, if divine coordinates are shown.
-* ALL_ADVANCEMENTS, if all advancements mode is enabled.
+* `NONE`, if nothing is shown in the calculator, e.g. if after it is reset.
+* `TRIANGULATION`, if stronghold predictions are shown.
+* `FAILED`, if the calculator failed to determine the stronghold position.
+* `BLIND`, if a blind travel calculation is shown, e.g. after doing F3+C in the nether.
+* `DIVINE`, if divine coordinates are shown.
+* `ALL_ADVANCEMENTS`, if all advancements mode is enabled.
 
 ### Example request and response
 
