@@ -46,7 +46,7 @@ Gets information relating to stronghold finding, such as current stronghold pred
 | eyeThrows      | List[EyeThrowDto]   | List of all eye throw measurements made by the player. |
 | resultType     | string              | The [result type](#Result-type) currently being shown in the calculator.|
 | playerPosition | PlayerPositionDto   | The last known position of the player since the calculator was reset, or `{}` if no position has been recorded yet. |
-| predictions    | List[PredictionDto] | List of all stronghold predictions. |
+| predictions    | List[PredictionDto] | List of up to 5 stronghold predictions. |
 
 **EyeThrowDto**
 | Name                   |  Data type          | Description |
