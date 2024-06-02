@@ -36,7 +36,7 @@ Gets information relating to stronghold finding, such as current stronghold pred
 
 **Method** : `GET`
 
-**Supports subscriptions** : Yes (**URL** `/api/v1/stronghold/events`)
+**Supports subscriptions** : Yes (`/api/v1/stronghold/events`)
 
 ### Response format
 
