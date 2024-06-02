@@ -12,7 +12,7 @@ The API supports querying data from the application, which will be returned in j
 
 Most queries provided by the API can be subscribed to, which means updates to the information will be automatically propagated to the subscriber. This gives the client a faster and more efficient method of receiving updates than to constantly poll the API. Appending `/events` to an endpoint will yield the corresponding events endpoint, if the endpoint supports it.
 
-Events are sent according to the [SSE protocol](https://en.wikipedia.org/wiki/Server-sent_events). The `data` sent in each event is equivalent to the json body returned by the underlying query, and an event is sent every time the information is updated. Data is also sent once when the subscription is set up, to initialize the client with the current data.
+Events are sent according to the [SSE protocol](https://en.wikipedia.org/wiki/Server-sent_events). The `data` sent in each event is equivalent to the json body returned by the underlying query, and an event is sent to the client every time the information is updated. Data is also sent once when the subscription is set up, to initialize the client with the current data.
 
 To implement an SSE client you can just create your own parser (the data format is pretty simple, see example below), or use e.g. [Spring](https://www.baeldung.com/spring-server-sent-events)
  if using Java.
