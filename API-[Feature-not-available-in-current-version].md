@@ -1,10 +1,42 @@
-# Stronghold
+# Description 
+
+Ninjabrain bot exposes an API on the port `52533`, if enabled in the settings. Currently only `GET` requests are provided, there is no way to input data to the application through the API.
+
+If you have any questions at all about the API, or any feature requests, do not hesitate to message me on discord (username: ninjabrain).
+
+## Querying data
+
+The API supports querying data from the application, which will be returned in json format. See [Endpoints](#Endpoints) for details on specific queries.
+
+## Subscribing to a query
+
+Most queries provided by the API can be subscribed to, which means updates to the information will be automatically propagated to the subscriber. This gives the client a faster and more efficient method of receiving updates than to constantly poll the API. Appending `/events` to an endpoint will yield the corresponding events endpoint.
+
+Events are sent according to the [SSE protocol](https://en.wikipedia.org/wiki/Server-sent_events). The `data` sent in each event is equivalent to the json body returned by the query, and an event is sent every time the information is updated. Data is also sent once when the subscription is set up, to initialize the client with the current data.
+
+To implement an SSE client you can just create your own parser (the data format is pretty simple, see example below), or use e.g. [Spring](https://www.baeldung.com/spring-server-sent-events)
+ if using Java.
+### Example output
+Example output from the endpoint `/api/v1/stronghold/events`, including three events. The first event is sent when the subscription is started, in this case the calculator was empty when the subscription was started. The second event is sent after the user inputs one eye throw. The third event is sent after the user adjusts the measurement with +0.01 degree.
+```javascript
+data: {"eyeThrows":[],"resultType":"NONE","playerPosition":{},"predictions":[]}
+
+data: {"eyeThrows":[{"xInOverworld":1199.63,"angleWithoutCorrection":-161.14926034190884,"zInOverworld":-139.09,"angle":-161.14926034190884,"correction":0,"error":-0.00506611661506895}],"resultType":"TRIANGULATION","playerPosition":{"xInOverworld":1199.63,"isInOverworld":true,"isInNether":false,"horizontalAngle":-161.15,"zInOverworld":-139.09},"predictions":[{"overworldDistance":1216.5659558774444,"certainty":0.460625484216222,"chunkX":99,"chunkZ":-81},{"overworldDistance":523.3899550048701,"certainty":0.21791728798094168,"chunkX":85,"chunkZ":-40},{"overworldDistance":1909.7519223710706,"certainty":0.2001332338282566,"chunkX":113,"chunkZ":-122},{"overworldDistance":1960.3478275551001,"certainty":0.0705705609262995,"chunkX":114,"chunkZ":-125},{"overworldDistance":1267.1621541854856,"certainty":0.04724231910903797,"chunkX":100,"chunkZ":-84}]}
+
+data: {"eyeThrows":[{"xInOverworld":1199.63,"angleWithoutCorrection":-161.14926034190884,"zInOverworld":-139.09,"angle":-161.13926034190885,"correction":0.01,"error":0.0014111816929869292}],"resultType":"TRIANGULATION","playerPosition":{"xInOverworld":1199.63,"isInOverworld":true,"isInNether":false,"horizontalAngle":-161.15,"zInOverworld":-139.09},"predictions":[{"overworldDistance":523.3899550048701,"certainty":0.5147413124532876,"chunkX":85,"chunkZ":-40},{"overworldDistance":1216.5659558774444,"certainty":0.2674146623130985,"chunkX":99,"chunkZ":-81},{"overworldDistance":1859.1560464361241,"certainty":0.1252834863035146,"chunkX":112,"chunkZ":-119},{"overworldDistance":1909.7519223710706,"certainty":0.07908349382318092,"chunkX":113,"chunkZ":-122},{"overworldDistance":1165.9697787678717,"certainty":0.012493314849953712,"chunkX":98,"chunkZ":-78}]}
+```
+
+# Endpoints
+
+## Stronghold
 
 Gets information relating to stronghold finding, such as current stronghold predictions and eye measurements.
 
 **URL** : `/api/v1/stronghold`
 
 **Method** : `GET`
+
+**Supports subscriptions** : Yes (**URL** `/api/v1/stronghold/events`)
 
 ### Response format
 
@@ -122,3 +154,5 @@ The result type field can have the following values:
     ]
 }
 ```
+</details>
+
