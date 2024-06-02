@@ -14,7 +14,7 @@ Most queries provided by the API can be subscribed to, which means updates to th
 
 Events are sent according to the [SSE protocol](https://en.wikipedia.org/wiki/Server-sent_events). The `data` sent in each event is equivalent to the json body returned by the underlying query, and an event is sent to the client every time the information is updated. Data is also sent once when the subscription is set up, to initialize the client with the current data.
 
-To implement an SSE client you can just create your own parser (the data format is pretty simple, see example below), or use e.g. [Spring](https://www.baeldung.com/spring-server-sent-events)
+To implement an SSE client you can just create your own parser (the data format is pretty simple, see example below), or use e.g. [Spring](https://www.baeldung.com/spring-server-sent-events#3-consuming-the-server-sent-events-with-a-webclient)
  if using Java.
 ### Example output
 Example output from the endpoint `/api/v1/stronghold/events`, including three events. The first event was sent when the subscription was started, in this case the calculator was empty when the subscription was started. The second event was sent after the user inputted one eye throw. The third event was sent after the user adjusted the measurement with +0.01 degree.
