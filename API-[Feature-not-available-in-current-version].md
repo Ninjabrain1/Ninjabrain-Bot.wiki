@@ -2,7 +2,7 @@
 
 Ninjabrain bot exposes an API on the port `52533`, if enabled in the settings. Currently only `GET` requests are provided, there is no way to input data to the application through the API.
 
-If you have any questions at all about the API, or any feature requests, do not hesitate to message me on discord (username: ninjabrain).
+If you have any questions about the API, or any feature requests, do not hesitate to message me on discord (username: ninjabrain).
 
 ## Querying data
 
