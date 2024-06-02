@@ -1,6 +1,6 @@
-## Stronghold
+# Stronghold
 
-Gets information relating to finding the stronghold, such as current stronghold predictions and eye measurements.
+Gets information relating to stronghold finding, such as current stronghold predictions and eye measurements.
 
 **URL** : `/api/v1/stronghold`
 
