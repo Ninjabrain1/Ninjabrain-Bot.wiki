@@ -17,7 +17,7 @@ Events are sent according to the [SSE protocol](https://en.wikipedia.org/wiki/Se
 To implement an SSE client you can just create your own parser (the data format is pretty simple, see example below), or use e.g. [Spring](https://www.baeldung.com/spring-server-sent-events)
  if using Java.
 ### Example output
-Example output from the endpoint `/api/v1/stronghold/events`, including three events. The first event is sent when the subscription is started, in this case the calculator was empty when the subscription was started. The second event is sent after the user inputs one eye throw. The third event is sent after the user adjusts the measurement with +0.01 degree.
+Example output from the endpoint `/api/v1/stronghold/events`, including three events. The first event was sent when the subscription was started, in this case the calculator was empty when the subscription was started. The second event was sent after the user inputted one eye throw. The third event was sent after the user adjusted the measurement with +0.01 degree.
 ```javascript
 data: {"eyeThrows":[],"resultType":"NONE","playerPosition":{},"predictions":[]}
 
