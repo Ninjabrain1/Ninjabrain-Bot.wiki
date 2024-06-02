@@ -10,7 +10,7 @@ The API supports querying data from the application, which will be returned in j
 
 ## Subscribing to a query
 
-Most queries provided by the API can be subscribed to, which means updates to the information will be automatically propagated to the subscriber. This gives the client a faster and more efficient method of receiving updates than to constantly poll the API. Appending `/events` to an endpoint will yield the corresponding events endpoint.
+Most queries provided by the API can be subscribed to, which means updates to the information will be automatically propagated to the subscriber. This gives the client a faster and more efficient method of receiving updates than to constantly poll the API. Appending `/events` to an endpoint will yield the corresponding events endpoint, if the endpoint supports it.
 
 Events are sent according to the [SSE protocol](https://en.wikipedia.org/wiki/Server-sent_events). The `data` sent in each event is equivalent to the json body returned by the query, and an event is sent every time the information is updated. Data is also sent once when the subscription is set up, to initialize the client with the current data.
 
