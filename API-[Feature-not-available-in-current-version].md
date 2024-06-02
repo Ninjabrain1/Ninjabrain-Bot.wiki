@@ -84,8 +84,7 @@ The result type field can have the following values:
 * DIVINE, if divine coordinates are shown.
 * ALL_ADVANCEMENTS, if all advancements mode is enabled.
 
-<details>
- <summary><code>Example request and response</code></summary>
+### Example request and response
 
 ##### Request
 
@@ -154,5 +153,4 @@ The result type field can have the following values:
     ]
 }
 ```
-</details>
 
