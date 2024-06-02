@@ -75,7 +75,7 @@ Gets information relating to stronghold finding, such as current stronghold pred
 | certainty         | double    | The certainty of the prediction, in the interval [0, 1]. |
 | overworldDistance | double    | The distance measured in the overworld, from the last known player position. |
 
-**Result type**
+#### Result type
 The result type field can have the following values:
 * NONE, if nothing if shown in the calculator, e.g. if it is reset.
 * TRIANGULATION, if stronghold predictions are shown.
