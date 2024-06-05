@@ -163,6 +163,66 @@ Input used:
 }
 ```
 
+## All advancements
+
+Gets information relating to all advancements mode.
+
+**URL** : `/api/v1/all-advancements`
+
+**Method** : `GET`
+
+**Supports subscriptions** : Yes (`/api/v1/all-advancements/events`)
+
+### Response format
+
+**Root**
+| Name           |  Data type          | Description |
+|----------------|---------------------|-------------|
+| isAllAdvancementsModeEnabled      | boolean  | `true` if the application is currently showing the all advancements UI, `false` otherwise. |
+| spawnPosition     | PositionDto              | The inputted spawn (shulker) position, or `{}` if no position has been recorded yet.|
+| monumentPosition     | PositionDto              | The inputted monument position, or `{}` if no position has been recorded yet. |
+| strongholdPosition     | PositionDto              | The stronghold position, or `{}` if no position was recorded before entering all advancements mode. |
+| outpostPosition     | PositionDto              | The inputted pillager ourpost position, or `{}` if no position has been recorded yet. |
+
+### Example request and response
+
+**Request**
+
+<!--
+Input used:
+/execute in minecraft:overworld run tp @s -148.09 64.00 -49.99 55.86 -32.12
+/execute in minecraft:overworld run tp @s -151.50 64.00 -49.50 0.00 0.00
+/execute in minecraft:overworld run tp @s -330.78 47.16 -437.77 -214.86 39.35
+-->
+
+`localhost:52533/api/v1/all-advancements`
+
+**Response**
+```javascript
+{
+    "spawnPosition": {
+        "overworldDistance": 0,
+        "xInOverworld": -152,
+        "zInOverworld": -50,
+        "travelAngle": 135
+    },
+    "monumentPosition": {
+        "overworldDistance": 427,
+        "xInOverworld": -331,
+        "zInOverworld": -438,
+        "travelAngle": 155.20148294143576
+    },
+    "strongholdPosition": {
+        "overworldDistance": 1355,
+        "xInOverworld": -1276,
+        "zInOverworld": 708,
+        "travelAngle": 56.03450229156937
+    },
+    "outpostPosition": {},
+    "isAllAdvancementsModeEnabled": true
+}
+```
+
 ## Boat
 
 Gets boat information.
@@ -179,11 +239,16 @@ Gets boat information.
 | Name           |  Data type          | Description |
 |----------------|---------------------|-------------|
 | boatAngle      | double  | The recorded boat angle. This property will not be present in the JSON body if no boat angle is recorded. Represented in degrees. |
-| boatState     | string              | The current state (equivalent to the boat icon shown at the top of the application). Can be one of `NONE`, `ERROR`, `MEASURING`, or `VALID`.|
+| boatState     | string              | The current boat state (equivalent to the boat icon shown at the top of the application). Can be one of `NONE` (grey boat), `ERROR` (red boat), `MEASURING` (blue boat), or `VALID` (green boat).|
 
 ### Example request and response
 
 **Request**
+
+<!--
+Input used:
+/execute in minecraft:overworld run tp @s 1219.47 66.00 -317.64 -77.34 43.51
+-->
 
 `localhost:52533/api/v1/boat`
 
