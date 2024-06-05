@@ -6,7 +6,7 @@ If you have any questions about the API, or any feature requests, do not hesitat
 
 ## Querying data
 
-The API supports querying data from the application, which will be returned in json format. See [Endpoints](#Endpoints) for details on specific queries.
+The API supports querying data from the application, which will be returned in json format (with the exception of the ping endpoint). See [Endpoints](#Endpoints) for details on specific queries.
 
 ## Subscribing to a query
 
@@ -21,9 +21,9 @@ Example output from the endpoint `/api/v1/stronghold/events`, including three ev
 ```javascript
 data: {"eyeThrows":[],"resultType":"NONE","playerPosition":{},"predictions":[]}
 
-data: {"eyeThrows":[{"xInOverworld":1199.63,"angleWithoutCorrection":-161.14926034190884,"zInOverworld":-139.09,"angle":-161.14926034190884,"correction":0,"error":-0.00506611661506895}],"resultType":"TRIANGULATION","playerPosition":{"xInOverworld":1199.63,"isInOverworld":true,"isInNether":false,"horizontalAngle":-161.15,"zInOverworld":-139.09},"predictions":[{"overworldDistance":1216.5659558774444,"certainty":0.460625484216222,"chunkX":99,"chunkZ":-81},{"overworldDistance":523.3899550048701,"certainty":0.21791728798094168,"chunkX":85,"chunkZ":-40},{"overworldDistance":1909.7519223710706,"certainty":0.2001332338282566,"chunkX":113,"chunkZ":-122},{"overworldDistance":1960.3478275551001,"certainty":0.0705705609262995,"chunkX":114,"chunkZ":-125},{"overworldDistance":1267.1621541854856,"certainty":0.04724231910903797,"chunkX":100,"chunkZ":-84}]}
+data: {"eyeThrows":[{"xInOverworld":1199.63,"angleWithoutCorrection":-161.14926034190884,"zInOverworld":-139.09,"angle":-161.14926034190884,"correction":0,"error":-0.00506611661506895,"type":"NORMAL"}],"resultType":"TRIANGULATION","playerPosition":{"xInOverworld":1199.63,"isInOverworld":true,"isInNether":false,"horizontalAngle":-161.15,"zInOverworld":-139.09},"predictions":[{"overworldDistance":1216.5659558774444,"certainty":0.460625484216222,"chunkX":99,"chunkZ":-81},{"overworldDistance":523.3899550048701,"certainty":0.21791728798094168,"chunkX":85,"chunkZ":-40},{"overworldDistance":1909.7519223710706,"certainty":0.2001332338282566,"chunkX":113,"chunkZ":-122},{"overworldDistance":1960.3478275551001,"certainty":0.0705705609262995,"chunkX":114,"chunkZ":-125},{"overworldDistance":1267.1621541854856,"certainty":0.04724231910903797,"chunkX":100,"chunkZ":-84}]}
 
-data: {"eyeThrows":[{"xInOverworld":1199.63,"angleWithoutCorrection":-161.14926034190884,"zInOverworld":-139.09,"angle":-161.13926034190885,"correction":0.01,"error":0.0014111816929869292}],"resultType":"TRIANGULATION","playerPosition":{"xInOverworld":1199.63,"isInOverworld":true,"isInNether":false,"horizontalAngle":-161.15,"zInOverworld":-139.09},"predictions":[{"overworldDistance":523.3899550048701,"certainty":0.5147413124532876,"chunkX":85,"chunkZ":-40},{"overworldDistance":1216.5659558774444,"certainty":0.2674146623130985,"chunkX":99,"chunkZ":-81},{"overworldDistance":1859.1560464361241,"certainty":0.1252834863035146,"chunkX":112,"chunkZ":-119},{"overworldDistance":1909.7519223710706,"certainty":0.07908349382318092,"chunkX":113,"chunkZ":-122},{"overworldDistance":1165.9697787678717,"certainty":0.012493314849953712,"chunkX":98,"chunkZ":-78}]}
+data: {"eyeThrows":[{"xInOverworld":1199.63,"angleWithoutCorrection":-161.14926034190884,"zInOverworld":-139.09,"angle":-161.13926034190885,"correction":0.01,"error":0.0014111816929869292,"type":"NORMAL"}],"resultType":"TRIANGULATION","playerPosition":{"xInOverworld":1199.63,"isInOverworld":true,"isInNether":false,"horizontalAngle":-161.15,"zInOverworld":-139.09},"predictions":[{"overworldDistance":523.3899550048701,"certainty":0.5147413124532876,"chunkX":85,"chunkZ":-40},{"overworldDistance":1216.5659558774444,"certainty":0.2674146623130985,"chunkX":99,"chunkZ":-81},{"overworldDistance":1859.1560464361241,"certainty":0.1252834863035146,"chunkX":112,"chunkZ":-119},{"overworldDistance":1909.7519223710706,"certainty":0.07908349382318092,"chunkX":113,"chunkZ":-122},{"overworldDistance":1165.9697787678717,"certainty":0.012493314849953712,"chunkX":98,"chunkZ":-78}]}
 ```
 
 # Endpoints
@@ -57,6 +57,7 @@ Gets information relating to stronghold finding, such as current stronghold pred
 | angleWithoutCorrection | double              | The player's angle at the time of the eye throw, excluding manual corrections made by the user. |
 | correction             | double              | The manual angle corrections made by the user. |
 | error                  | double              | The angle error, assuming the top stronghold prediction is correct. Will be 0 if there is no top prediction. |
+| type                   | string              | The type of throw (used to determine standard deviation). Can be `NORMAL`, `NORMAL_WITH_ALT_STD`, `MANUAL`, or `BOAT`. |
 
 **PlayerPositionDto**
 | Name            | Data type | Description |
@@ -88,6 +89,12 @@ The result type field can have the following values:
 
 **Request**
 
+<!--
+Input used:
+/execute in minecraft:overworld run tp @s 1213.26 65.00 -318.63 -45.53 -31.36
+/execute in minecraft:overworld run tp @s 1212.65 65.00 -318.01 -45.53 -31.60
+-->
+
 `localhost:52533/api/v1/stronghold`
 
 **Response**
@@ -95,60 +102,62 @@ The result type field can have the following values:
 {
     "eyeThrows": [
         {
-            "xInOverworld": 1203.32,
-            "angleWithoutCorrection": -161.27926116778568,
-            "zInOverworld": -135.18,
-            "angle": -161.28926116778567,
-            "correction": -0.01,
-            "error": -0.0014298619286137182
+            "xInOverworld": 1213.26,
+            "angleWithoutCorrection": -45.529992377906794,
+            "zInOverworld": -318.63,
+            "angle": -45.529992377906794,
+            "correction": 0,
+            "error": -0.01593748756458524,
+            "type": "NORMAL"
         },
         {
-            "xInOverworld": 1199.63,
-            "angleWithoutCorrection": -161.14926034190884,
-            "zInOverworld": -139.09,
-            "angle": -161.13926034190885,
-            "correction": 0.01,
-            "error": 0.005895937620380209
+            "xInOverworld": 1212.65,
+            "angleWithoutCorrection": -45.529992377906794,
+            "zInOverworld": -318.01,
+            "angle": -45.529992377906794,
+            "correction": 0,
+            "error": 0.015504548661041895,
+            "type": "NORMAL"
         }
     ],
     "resultType": "TRIANGULATION",
     "playerPosition": {
-        "xInOverworld": 1199.63,
+        "xInOverworld": 1212.65,
         "isInOverworld": true,
         "isInNether": false,
-        "horizontalAngle": -161.15,
-        "zInOverworld": -139.09
+        "horizontalAngle": -45.53,
+        "zInOverworld": -318.01
     },
     "predictions": [
         {
-            "overworldDistance": 1909.7519223710706,
-            "certainty": 0.7504618404883429,
-            "chunkX": 113,
-            "chunkZ": -122
+            "overworldDistance": 1579.2960908582024,
+            "certainty": 0.828727319460384,
+            "chunkX": 146,
+            "chunkZ": 49
         },
         {
-            "overworldDistance": 1859.1560464361241,
-            "certainty": 0.2476530881736551,
-            "chunkX": 112,
-            "chunkZ": -119
+            "overworldDistance": 1601.9224895730754,
+            "certainty": 0.10307666011845126,
+            "chunkX": 147,
+            "chunkZ": 50
         },
         {
-            "overworldDistance": 1960.3478275551001,
-            "certainty": 0.0018663374963372734,
-            "chunkX": 114,
-            "chunkZ": -125
+            "overworldDistance": 1556.669721745753,
+            "certainty": 0.06796777690586643,
+            "chunkX": 145,
+            "chunkZ": 48
         },
         {
-            "overworldDistance": 1808.560202205058,
-            "certainty": 1.8725544053740943E-5,
-            "chunkX": 111,
-            "chunkZ": -116
+            "overworldDistance": 1624.5489166534815,
+            "certainty": 1.9048820177993296E-4,
+            "chunkX": 148,
+            "chunkZ": 51
         },
         {
-            "overworldDistance": 2010.943759780467,
-            "certainty": 8.29753293875164E-9,
-            "chunkX": 115,
-            "chunkZ": -128
+            "overworldDistance": 1534.0433835455892,
+            "certainty": 3.7747839045262355E-5,
+            "chunkX": 144,
+            "chunkZ": 47
         }
     ]
 }
