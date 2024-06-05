@@ -393,6 +393,67 @@ Input used:
 
 </details>
 
+## Version
 
+Gets the version of Ninjabrain Bot.
 
+**URL** : `/api/v1/version`
 
+**Method** : `GET`
+
+**Supports subscriptions** : No
+
+<details>
+<summary>Details</summary>
+
+### Response format
+
+**Root**
+| Name    | Data type | Description |
+|---------|-----------|-------------|
+| version | string    | The version of Ninjabrain Bot |
+
+### Example request and response
+
+**Request**
+
+`localhost:52533/api/v1/version`
+
+**Response**
+```javascript
+{
+    "version": "1.5.0"
+}
+```
+
+</details>
+
+## Ping
+
+Pings Ninjabrain Bot, and will always return the same response regardless of version.
+
+**URL** : `/api/v1/ping`
+
+**Method** : `GET`
+
+**Supports subscriptions** : No
+
+<details>
+<summary>Details</summary>
+
+### Response format
+
+A successfull response will always return the string `Ninjabrain Bot HTTP server is active!`
+
+### Example request and response
+
+**Request**
+
+`localhost:52533/api/v1/version`
+
+**Response**
+```javascript
+Ninjabrain Bot HTTP server is active!
+```
+
+</details>
