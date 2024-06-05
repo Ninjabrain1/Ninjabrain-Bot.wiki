@@ -184,13 +184,21 @@ Gets information relating to all advancements mode.
 ### Response format
 
 **Root**
-| Name           |  Data type          | Description |
-|----------------|---------------------|-------------|
-| isAllAdvancementsModeEnabled      | boolean  | `true` if the application is currently showing the all advancements UI, `false` otherwise. |
-| spawnPosition     | PositionDto              | The inputted spawn (shulker) position, or `{}` if no position has been recorded yet.|
-| monumentPosition     | PositionDto              | The inputted monument position, or `{}` if no position has been recorded yet. |
-| strongholdPosition     | PositionDto              | The stronghold position, or `{}` if no position was recorded before entering all advancements mode. |
-| outpostPosition     | PositionDto              | The inputted pillager ourpost position, or `{}` if no position has been recorded yet. |
+| Name                         | Data type   | Description |
+|------------------------------|-------------|-------------|
+| isAllAdvancementsModeEnabled | boolean     | `true` if the application is currently showing the all advancements UI, `false` otherwise. |
+| spawnPosition                | PositionDto | The inputted spawn (shulker) position, or `{}` if no position has been recorded yet.|
+| monumentPosition             | PositionDto | The inputted monument position, or `{}` if no position has been recorded yet. |
+| strongholdPosition           | PositionDto | The stronghold position, or `{}` if no position was recorded before entering all advancements mode. |
+| outpostPosition              | PositionDto | The inputted pillager ourpost position, or `{}` if no position has been recorded yet. |
+
+**PositionDto**
+| Name              | Data type | Description |
+|-------------------|-----------|-------------|
+| xInOverworld      | int       | The x-coordinate in the overworld. |
+| zInOverworld      | int       | The z-coordinate in the overworld. |
+| travelAngle       | double    | The angle which the player needs to travel along to move towards the position. Represented in degrees. |
+| overworldDistance | int       | The player's distance in the overworld to the position. |
 
 ### Example request and response
 
