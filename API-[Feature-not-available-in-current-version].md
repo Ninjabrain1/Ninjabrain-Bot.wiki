@@ -253,7 +253,7 @@ Gets blind travel information.
 |--------------------|----------------|-------------|
 | isBlindModeEnabled | boolean        | `true` if the application is currently showing the blind travel UI, `false` otherwise. |
 | hasDivine          | boolean        | `true` if there is any divine information available (currently only fossil in 0,0 chunk) to be used in the blind travel calculation. |
-| isBlindModeEnabled | BlindResultDto | The result of the blind travel calculation, or `{}` if the user has not requested a blind travel calculation (done F3+C in the nether). |
+| blindResult        | BlindResultDto | The result of the blind travel calculation, or `{}` if the user has not requested a blind travel calculation (done F3+C in the nether). |
 
 **BlindResultDto**
 | Name                | Data type  | Description |
@@ -292,6 +292,59 @@ Input used:
         "improveDirection": 1.5392211114431098,
         "highrollProbability": 0.10072320582001268,
         "highrollThreshold": 400
+    }
+}
+```
+
+</details>
+
+## Divine
+
+Gets divine travel information.
+
+**URL** : `/api/v1/divine`
+
+**Method** : `GET`
+
+**Supports subscriptions** : Yes (`/api/v1/divine/events`)
+
+<details>
+<summary>Details</summary>
+
+### Response format
+
+**Root**
+| Name                | Data type       | Description |
+|---------------------|-----------------|-------------|
+| isDivineModeEnabled | boolean         | `true` if the application is currently showing the divine travel UI, `false` otherwise. |
+| divineResult        | DivineResultDto | The result of the divine travel calculation, or `{}` if the user has not inputted a fossil. |
+
+**DivineResultDto**
+| Name                    | Data type  | Description |
+|-------------------------|------------|-------------|
+| fossilXCoordinate       | int        | The x-coordinate of the inputted fossil. |
+| formattedSafeCoords     | string     | The three safe divine coordinates, formatted into a string like it is shown in the UI. |
+| formattedHighrollCoords | string     | The three highroll divine coordinates, formatted into a string like it is shown in the UI. |
+
+### Example request and response
+
+**Request**
+
+<!--
+Input used:
+/setblock 5 73 0 minecraft:bone_block[axis=y]
+-->
+
+`localhost:52533/api/v1/divine`
+
+**Response**
+```javascript
+{
+    "isDivineModeEnabled": true,
+    "divineResult": {
+        "formattedSafeCoords": "(-142, 213), (-113, -230), (255, 17)",
+        "formattedHighrollCoords": "(-106, 158), (-84, -170), (190, 12)",
+        "fossilXCoordinate": 5
     }
 }
 ```
