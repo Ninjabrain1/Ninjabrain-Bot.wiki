@@ -53,10 +53,10 @@ Gets information relating to stronghold finding, such as current stronghold pred
 |------------------------|---------------------|-------------|
 | xInOverworld           | double              | The player's x-coordinate at the time of the eye throw. |
 | zInOverworld           | double              | The player's z-coordinate at the time of the eye throw. |
-| angle                  | double              | The player's angle at the time of the eye throw, including manual corrections made by the user. |
-| angleWithoutCorrection | double              | The player's angle at the time of the eye throw, excluding manual corrections made by the user. |
-| correction             | double              | The manual angle corrections made by the user. |
-| error                  | double              | The angle error, assuming the top stronghold prediction is correct. Will be 0 if there is no top prediction. |
+| angle                  | double              | The player's angle at the time of the eye throw, including manual corrections made by the user. Represented in degrees. |
+| angleWithoutCorrection | double              | The player's angle at the time of the eye throw, excluding manual corrections made by the user. Represented in degrees. |
+| correction             | double              | The manual angle corrections made by the user. Represented in degrees. |
+| error                  | double              | The angle error, assuming the top stronghold prediction is correct. Will be 0 if there is no top prediction. Represented in degrees. |
 | type                   | string              | The type of throw (used to determine standard deviation). Can be `NORMAL`, `NORMAL_WITH_ALT_STD`, `MANUAL`, or `BOAT`. |
 
 **PlayerPositionDto**
@@ -64,9 +64,9 @@ Gets information relating to stronghold finding, such as current stronghold pred
 |-----------------|-----------|-------------|
 | xInOverworld    | double    | The player's x-coordinate in the overworld. If the player is in the nether this will be 8x the recorded position. |
 | zInOverworld    | double    | The player's z-coordinate in the overworld. If the player is in the nether this will be 8x the recorded position. |
-| horizontalAngle | double    | The player's horizontal angle. |
-| isInOverworld   | boolean   | `true` if the player is in the overworld, `false` otherwise |
-| isInNether      | boolean   | `true` if the player is in the nether, `false` otherwise |
+| horizontalAngle | double    | The player's horizontal angle. Represented in degrees. |
+| isInOverworld   | boolean   | `true` if the player is in the overworld, `false` otherwise. |
+| isInNether      | boolean   | `true` if the player is in the nether, `false` otherwise. |
 
 **PredictionDto**
 | Name              | Data type | Description |
