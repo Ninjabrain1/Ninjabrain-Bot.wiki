@@ -233,6 +233,71 @@ Input used:
 
 </details>
 
+## Blind
+
+Gets blind travel information.
+
+**URL** : `/api/v1/blind`
+
+**Method** : `GET`
+
+**Supports subscriptions** : Yes (`/api/v1/blind/events`)
+
+<details>
+<summary>Details</summary>
+
+### Response format
+
+**Root**
+| Name               | Data type      | Description |
+|--------------------|----------------|-------------|
+| isBlindModeEnabled | boolean        | `true` if the application is currently showing the blind travel UI, `false` otherwise. |
+| hasDivine          | boolean        | `true` if there is any divine information available (currently only fossil in 0,0 chunk) to be used in the blind travel calculation. |
+| isBlindModeEnabled | BlindResultDto | The result of the blind travel calculation, or `{}` if the user has not requested a blind travel calculation (done F3+C in the nether). |
+
+**BlindResultDto**
+| Name                | Data type  | Description |
+|---------------------|------------|-------------|
+| evaluation          | string     | The evaluation of the blind coords that are shown in the UI. Can be `EXCELLENT`, `HIGHROLL_GOOD`, `HIGHROLL_OKAY`, `BAD_BUT_IN_RING`, `BAD`, or `NOT_IN_RING`. |
+| xInNether           | double     | The player's x-coordinate in the nether. |
+| zInNether           | double     | The player's z-coordinate in the nether. |
+| highrollThreshold   | double     | The threshold of what is considered a good blind distance, currently this will always be 400. In the UI it corresponds to the 400 in the text: "10.1% chance of <400 block blind". |
+| highrollProbability | double     | The probability of being within `highrollThreshold` blocks to the stronghold if blinding at the current coordinates. |
+| improveDirection    | string     | The direction the user should travel to improve their blind coordinates. **NOTE:** Represented in radians. |
+| improveDistance     | string     | The distance the user should travel in the nether to improve their blind coordinates. |
+| averageDistance     | string     | The calculated average distance to the stronghold from the given position. This value is not displayed in the UI and just used internally, no guarantees are made about the accuracy of this value. |
+
+### Example request and response
+
+**Request**
+
+<!--
+Input used:
+/execute in minecraft:the_nether run tp @s -217.82 65.88 6.88 93.00 31.14
+-->
+
+`localhost:52533/api/v1/blind`
+
+**Response**
+```javascript
+{
+    "isBlindModeEnabled": true,
+    "hasDivine": false,
+    "blindResult": {
+        "evaluation": "HIGHROLL_GOOD",
+        "xInNether": -217.82,
+        "improveDistance": 8.071372233935255,
+        "zInNether": 6.88,
+        "averageDistance": 1086.9952915836398,
+        "improveDirection": 1.5392211114431098,
+        "highrollProbability": 0.10072320582001268,
+        "highrollThreshold": 400
+    }
+}
+```
+
+</details>
+
 ## Boat
 
 Gets boat information.
