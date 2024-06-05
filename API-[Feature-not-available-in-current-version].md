@@ -163,3 +163,36 @@ Input used:
 }
 ```
 
+## Boat
+
+Gets boat information.
+
+**URL** : `/api/v1/boat`
+
+**Method** : `GET`
+
+**Supports subscriptions** : Yes (`/api/v1/boat/events`)
+
+### Response format
+
+**Root**
+| Name           |  Data type          | Description |
+|----------------|---------------------|-------------|
+| boatAngle      | double  | The recorded boat angle. This property will not be present in the JSON body if no boat angle is recorded. Represented in degrees. |
+| boatState     | string              | The current state (equivalent to the boat icon shown at the top of the application). Can be one of `NONE`, `ERROR`, `MEASURING`, or `VALID`.|
+
+### Example request and response
+
+**Request**
+
+`localhost:52533/api/v1/boat`
+
+**Response**
+```javascript
+{
+    "boatAngle": -77.34375,
+    "boatState": "VALID"
+}
+```
+
+
