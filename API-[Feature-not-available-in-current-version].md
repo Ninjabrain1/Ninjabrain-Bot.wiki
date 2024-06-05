@@ -38,6 +38,9 @@ Gets information relating to stronghold finding, such as current stronghold pred
 
 **Supports subscriptions** : Yes (`/api/v1/stronghold/events`)
 
+<details>
+<summary>Details</summary>
+
 ### Response format
 
 **Root**
@@ -163,6 +166,8 @@ Input used:
 }
 ```
 
+</details>
+
 ## All advancements
 
 Gets information relating to all advancements mode.
@@ -172,6 +177,9 @@ Gets information relating to all advancements mode.
 **Method** : `GET`
 
 **Supports subscriptions** : Yes (`/api/v1/all-advancements/events`)
+
+<details>
+<summary>Details</summary>
 
 ### Response format
 
@@ -223,6 +231,8 @@ Input used:
 }
 ```
 
+</details>
+
 ## Boat
 
 Gets boat information.
@@ -232,6 +242,9 @@ Gets boat information.
 **Method** : `GET`
 
 **Supports subscriptions** : Yes (`/api/v1/boat/events`)
+
+<details>
+<summary>Details</summary>
 
 ### Response format
 
@@ -259,5 +272,9 @@ Input used:
     "boatState": "VALID"
 }
 ```
+
+</details>
+
+
 
 
