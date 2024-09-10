@@ -457,7 +457,7 @@ A successfull response will always return the string `Ninjabrain Bot HTTP server
 
 **Request**
 
-`localhost:52533/api/v1/version`
+`localhost:52533/api/v1/ping`
 
 **Response**
 ```javascript
