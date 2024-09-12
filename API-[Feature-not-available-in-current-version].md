@@ -187,10 +187,14 @@ Gets information relating to all advancements mode.
 | Name                         | Data type   | Description |
 |------------------------------|-------------|-------------|
 | isAllAdvancementsModeEnabled | boolean     | `true` if the application is currently showing the all advancements UI, `false` otherwise. |
-| spawnPosition                | PositionDto | The inputted spawn (shulker) position, or `{}` if no position has been recorded yet.|
-| monumentPosition             | PositionDto | The inputted monument position, or `{}` if no position has been recorded yet. |
-| strongholdPosition           | PositionDto | The stronghold position, or `{}` if no position was recorded before entering all advancements mode. |
-| outpostPosition              | PositionDto | The inputted pillager ourpost position, or `{}` if no position has been recorded yet. |
+| spawn                        | PositionDto | The inputted spawn (shulker) position, or `{}` if no position has been recorded yet.|
+| monument                     | PositionDto | The inputted monument position, or `{}` if no position has been recorded yet. |
+| stronghold                   | PositionDto | The stronghold position, or `{}` if no position was recorded before entering all advancements mode. |
+| outpost                      | PositionDto | The inputted pillager outpost position, or `{}` if no position has been recorded yet. |
+| deepDark                     | PositionDto | The inputted deep dark position (1.20+), or `{}` if no position has been recorded yet. |
+| cityQuery                    | PositionDto | The inputted city query position (1.20+), or `{}` if no position has been recorded yet. |
+| shulkerTransport             | PositionDto | The inputted shulker transport position (1.20+), or `{}` if no position has been recorded yet. |
+| generalLocation              | PositionDto | The inputted general location (1.20+), or `{}` if no position has been recorded yet. |
 
 **PositionDto**
 | Name              | Data type | Description |
@@ -206,9 +210,9 @@ Gets information relating to all advancements mode.
 
 <!--
 Input used:
-/execute in minecraft:overworld run tp @s -148.09 64.00 -49.99 55.86 -32.12
-/execute in minecraft:overworld run tp @s -151.50 64.00 -49.50 0.00 0.00
-/execute in minecraft:overworld run tp @s -330.78 47.16 -437.77 -214.86 39.35
+/execute in minecraft:overworld run tp @s 1477.68 70.00 -211.29 -103.76 -31.31
+/execute in minecraft:overworld run tp @s -214.50 71.00 185.50 0.00 0.00
+/execute in minecraft:overworld run tp @s 3357.69 55.29 3693.87 -48.99 50.06
 -->
 
 `localhost:52533/api/v1/all-advancements`
@@ -216,26 +220,30 @@ Input used:
 **Response**
 ```javascript
 {
-    "spawnPosition": {
-        "overworldDistance": 0,
-        "xInOverworld": -152,
-        "zInOverworld": -50,
-        "travelAngle": 135
+    "generalLocation": {},
+    "spawn": {
+        "overworldDistance": 5007,
+        "xInOverworld": -215,
+        "zInOverworld": 185,
+        "travelAngle": 137.57282532371786
     },
-    "monumentPosition": {
-        "overworldDistance": 427,
-        "xInOverworld": -331,
-        "zInOverworld": -438,
-        "travelAngle": 155.20148294143576
+    "cityQuery": {},
+    "monument": {
+        "overworldDistance": 1,
+        "xInOverworld": 3357,
+        "zInOverworld": 3693,
+        "travelAngle": 179.88264305940854
     },
-    "strongholdPosition": {
-        "overworldDistance": 1355,
-        "xInOverworld": -1276,
-        "zInOverworld": 708,
-        "travelAngle": 56.03450229156937
+    "shulkerTransport": {},
+    "stronghold": {
+        "overworldDistance": 4247,
+        "xInOverworld": 2212,
+        "zInOverworld": -396,
+        "travelAngle": 142.2910279309858
     },
-    "outpostPosition": {},
-    "isAllAdvancementsModeEnabled": true
+    "deepDark": {},
+    "isAllAdvancementsModeEnabled": true,
+    "outpost": {}
 }
 ```
 
