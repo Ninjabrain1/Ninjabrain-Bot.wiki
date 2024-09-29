@@ -1,0 +1,7 @@
+1.20+ all advancements mode can be enabled in the settings, which adds the following structures/locations that can be saved:
+- Shrieker (![image](https://github.com/user-attachments/assets/b48060dc-e399-4d03-8686-ae24e41c3b5d)): Activates with F3+C when Y <= 30. 1.20+ runs need to transport a warden back to spawn.
+- End City (![image](https://github.com/user-attachments/assets/16ae313a-9eeb-4a20-99fd-aae74ee965e1)): Activates with F3+C when in the end. 1.21 runs usually transport shulker after initial end entry with leading boats.
+- Ancient City Region Centres (![image](https://github.com/user-attachments/assets/dfeabf52-4ede-4df9-9a72-c7c9f669644d)): Activates with F3+C when Y > 160. Ancient city regions are centred around 24m+8 chunk coordinates, where m is an integer. This helps find the closest ancient city region centre to improve dig-down odds.
+- General Location (![image](https://github.com/user-attachments/assets/beb09ead-3f6e-4852-ab5b-9811cb4bfa46)): Activates with F3+I. Useful when you need a temporary coordinate written down which you will return to in the short-term. Typical scenarios include ancient city dig-down spots, tadpole spawning spot, foxes.
+
+![image](https://github.com/user-attachments/assets/aafb4f18-ae32-42d1-b30e-b6bd64478497)
