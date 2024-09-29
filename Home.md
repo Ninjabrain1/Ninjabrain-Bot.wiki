@@ -1,1 +1,3 @@
-- [Boat measurements with Ninjabrain Bot](https://github.com/Ninjabrain1/Ninjabrain-Bot/wiki/Boat-measurements-with-Ninjabrain-Bot)
+- [API](https://github.com/Ninjabrain1/Ninjabrain-Bot/wiki/API)
+- [1.20+ all advancements mode](https://github.com/Ninjabrain1/Ninjabrain-Bot/wiki/All-advancements-mode-with-Minecraft-version-1.20-and-later)
+- [Boat measurements](https://github.com/Ninjabrain1/Ninjabrain-Bot/wiki/Boat-measurements-with-Ninjabrain-Bot)
