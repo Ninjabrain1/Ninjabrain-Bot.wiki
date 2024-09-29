@@ -1,4 +1,4 @@
-Ninjabrain bot exposes an API on the port `52533`, if enabled in the settings. This allows other applications access data from Ninjabrain Bot.
+Ninjabrain Bot exposes an API on the port `52533`, if enabled in the settings. This allows other applications access data from Ninjabrain Bot.
 
 Currently only `GET` requests are provided, there is no way to input data to the application through the API.
 
