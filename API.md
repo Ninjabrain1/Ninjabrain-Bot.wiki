@@ -220,30 +220,40 @@ Input used:
 **Response**
 ```javascript
 {
-    "generalLocation": {},
-    "spawn": {
-        "overworldDistance": 5007,
-        "xInOverworld": -215,
-        "zInOverworld": 185,
-        "travelAngle": 137.57282532371786
-    },
-    "cityQuery": {},
-    "monument": {
-        "overworldDistance": 1,
-        "xInOverworld": 3357,
-        "zInOverworld": 3693,
-        "travelAngle": 179.88264305940854
-    },
-    "shulkerTransport": {},
-    "stronghold": {
-        "overworldDistance": 4247,
-        "xInOverworld": 2212,
-        "zInOverworld": -396,
-        "travelAngle": 142.2910279309858
-    },
-    "deepDark": {},
-    "isAllAdvancementsModeEnabled": true,
-    "outpost": {}
+   "generalLocation":{
+      
+   },
+   "spawn":{
+      "overworldDistance":5007,
+      "xInOverworld":-215,
+      "zInOverworld":185,
+      "travelAngle":134.48365647425098
+   },
+   "cityQuery":{
+      
+   },
+   "monument":{
+      "overworldDistance":1,
+      "xInOverworld":3357,
+      "zInOverworld":3693,
+      "travelAngle":141.5819446551723
+   },
+   "shulkerTransport":{
+      
+   },
+   "stronghold":{
+      "overworldDistance":4247,
+      "xInOverworld":2212,
+      "zInOverworld":-396,
+      "travelAngle":164.35091545590393
+   },
+   "deepDark":{
+      
+   },
+   "isAllAdvancementsModeEnabled":true,
+   "outpost":{
+      
+   }
 }
 ```
 
