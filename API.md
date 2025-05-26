@@ -59,6 +59,7 @@ Gets information relating to stronghold finding, such as current stronghold pred
 | angle                  | double              | The player's angle at the time of the eye throw, including manual corrections made by the user. Represented in degrees. |
 | angleWithoutCorrection | double              | The player's angle at the time of the eye throw, excluding manual corrections made by the user. Represented in degrees. |
 | correction             | double              | The manual angle corrections made by the user. Represented in degrees. |
+| correctionIncrements   | int                 | The number of manual angle corrections made by the user, is negative if the correction is negative and vice versa. Only available in 1.5.2 or later. |
 | error                  | double              | The angle error, assuming the top stronghold prediction is correct. Will be 0 if there is no top prediction. Represented in degrees. |
 | type                   | string              | The type of throw (used to determine standard deviation). Can be `NORMAL`, `NORMAL_WITH_ALT_STD`, `MANUAL`, or `BOAT`. |
 
@@ -110,6 +111,7 @@ Input used:
             "zInOverworld": -318.63,
             "angle": -45.529992377906794,
             "correction": 0,
+            "correctionIncrements": 0,
             "error": -0.01593748756458524,
             "type": "NORMAL"
         },
@@ -119,6 +121,7 @@ Input used:
             "zInOverworld": -318.01,
             "angle": -45.529992377906794,
             "correction": 0,
+            "correctionIncrements": 0,
             "error": 0.015504548661041895,
             "type": "NORMAL"
         }
