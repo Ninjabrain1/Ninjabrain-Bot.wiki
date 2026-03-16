@@ -481,7 +481,7 @@ A successfull response will always return the string `Ninjabrain Bot HTTP server
 `localhost:52533/api/v1/ping`
 
 **Response**
-```json
+```javascript
 Ninjabrain Bot HTTP server is active!
 ```
 
