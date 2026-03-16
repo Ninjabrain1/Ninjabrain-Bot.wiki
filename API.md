@@ -18,7 +18,7 @@ To implement an SSE client you can just create your own parser (the data format 
  if using Java.
 ### Example output
 Example output from the endpoint `/api/v1/stronghold/events`, including three events. The first event was sent when the subscription was started, in this case the calculator was empty when the subscription was started. The second event was sent after the user inputted one eye throw. The third event was sent after the user adjusted the measurement with +0.01 degree.
-```javascript
+```json
 data: {"eyeThrows":[],"resultType":"NONE","playerPosition":{},"predictions":[]}
 
 data: {"eyeThrows":[{"xInOverworld":1199.63,"angleWithoutCorrection":-161.14926034190884,"zInOverworld":-139.09,"angle":-161.14926034190884,"correction":0,"error":-0.00506611661506895,"type":"NORMAL"}],"resultType":"TRIANGULATION","playerPosition":{"xInOverworld":1199.63,"isInOverworld":true,"isInNether":false,"horizontalAngle":-161.15,"zInOverworld":-139.09},"predictions":[{"overworldDistance":1216.5659558774444,"certainty":0.460625484216222,"chunkX":99,"chunkZ":-81},{"overworldDistance":523.3899550048701,"certainty":0.21791728798094168,"chunkX":85,"chunkZ":-40},{"overworldDistance":1909.7519223710706,"certainty":0.2001332338282566,"chunkX":113,"chunkZ":-122},{"overworldDistance":1960.3478275551001,"certainty":0.0705705609262995,"chunkX":114,"chunkZ":-125},{"overworldDistance":1267.1621541854856,"certainty":0.04724231910903797,"chunkX":100,"chunkZ":-84}]}
@@ -102,7 +102,7 @@ Input used:
 `localhost:52533/api/v1/stronghold`
 
 **Response**
-```javascript
+```json
 {
     "eyeThrows": [
         {
@@ -221,7 +221,7 @@ Input used:
 `localhost:52533/api/v1/all-advancements`
 
 **Response**
-```javascript
+```json
 {
    "generalLocation":{
       
@@ -308,7 +308,7 @@ Input used:
 `localhost:52533/api/v1/blind`
 
 **Response**
-```javascript
+```json
 {
     "isBlindModeEnabled": true,
     "hasDivine": false,
@@ -367,7 +367,7 @@ Input used:
 `localhost:52533/api/v1/divine`
 
 **Response**
-```javascript
+```json
 {
     "isDivineModeEnabled": true,
     "divineResult": {
@@ -413,7 +413,7 @@ Input used:
 `localhost:52533/api/v1/boat`
 
 **Response**
-```javascript
+```json
 {
     "boatAngle": -77.34375,
     "boatState": "VALID"
@@ -449,7 +449,7 @@ Gets the version of Ninjabrain Bot.
 `localhost:52533/api/v1/version`
 
 **Response**
-```javascript
+```json
 {
     "version": "1.5.0"
 }
@@ -481,7 +481,7 @@ A successfull response will always return the string `Ninjabrain Bot HTTP server
 `localhost:52533/api/v1/ping`
 
 **Response**
-```javascript
+```json
 Ninjabrain Bot HTTP server is active!
 ```
 
