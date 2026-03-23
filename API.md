@@ -422,6 +422,75 @@ Input used:
 
 </details>
 
+## Information messages
+
+Gets the displayed information messages. Only available in 1.5.2 and later.
+
+**URL** : `/api/v1/information-messages`
+
+**Method** : `GET`
+
+**Supports subscriptions** : Yes (`/api/v1/information-messages/events`)
+
+<details>
+<summary>Details</summary>
+
+### Response format
+
+**Root**
+| Name                |  Data type          | Description |
+|---------------------|---------------------|-------------|
+| informationMessages | List[InformationMessageDto]   | List of all currently displayed information messages |
+
+
+**InformationMessageDto**
+| Name     |  Data type  | Description |
+|----------|-------------|-------------|
+| severity | string      | Seevrity of the message, can be `INFO`, `WARNING`, or `ERROR`. |
+| type     | string      | The type of information message shown. Can be `COMBINED_CERTAINTY`, `MC_VERSION`, `MISMEASURE`, `PORTAL_LINKING`, or `NEXT_THROW_DIRECTION`. |
+| message  | string      | The actual text being displayed, will change based on the language used in the settings. Can contain HTML tags. |
+
+### Example request and response
+
+**Request**
+
+<!--
+Input used:
+/execute in minecraft:overworld run tp @s 2408 65.00 9 0.02 -31.87
+-->
+
+`localhost:52533/api/v1/information-messages`
+
+**Response**
+```json
+{
+    "informationMessages": [
+        {
+            "severity": "WARNING",
+            "type": "MISMEASURE",
+            "message": "Detected unusually large errors, you probably mismeasured or your standard deviation is too low."
+        },
+        {
+            "severity": "WARNING",
+            "type": "PORTAL_LINKING",
+            "message": "You might not be able to nether travel into the stronghold due to portal linking."
+        },
+        {
+            "severity": "INFO",
+            "type": "COMBINED_CERTAINTY",
+            "message": "Nether coords (300, 3) have <span style=\"color:#00CE29;\">86.0%</span> chance to hit the stronghold (it is between the top 2 offsets)."
+        },
+        {
+            "severity": "INFO",
+            "type": "NEXT_THROW_DIRECTION",
+            "message": "Go left 1 blocks, or right 1 blocks, for ~95% certainty after next measurement."
+        }
+    ]
+}
+```
+
+</details>
+
 ## Version
 
 Gets the version of Ninjabrain Bot.
