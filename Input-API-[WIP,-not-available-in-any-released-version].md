@@ -138,7 +138,7 @@ Increments or decrements the last angle a number of steps, equivalent to pressin
 
 ```json
 {
-  "parameters": {"correctionIncrements": "-5"},
+  "parameters": {"correctionIncrements": -5},
   "command": "change_last_angle"
 }
 ```
@@ -223,7 +223,7 @@ Enables or disables all advancements mode.
 
 ```json
 {
-  "parameters": {"enabled": "true"},
+  "parameters": {"enabled": true},
   "command": "set_aa_mode"
 }
 ```
