@@ -43,6 +43,8 @@ Executes multiple commands in order.
 | [`reset`](#reset)                     | Resets the application state, as if the 'Reset' button is pressed.                          |
 | [`input_clipboard`](#input_clipboard) | Parses the given text and inputs it into the application as if the clipboard was set to it. |
 
+(more to come, the intention is that everything that can be done with other input methods should also be possible with the api)
+
 ---
 
 ### `undo`
