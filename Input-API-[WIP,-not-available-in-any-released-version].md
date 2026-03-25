@@ -38,16 +38,16 @@ Executes multiple commands in order.
 
 | Command | Description |
 | --- | --- |
-| [`undo`](#undo) | Undoes the last action, as if the 'Undo' button is pressed. |
-| [`redo`](#redo) | Redoes the last undone action, as if the 'Redo' button is pressed. |
-| [`reset`](#reset) | Resets the application state, as if the 'Reset' button is pressed. |
-| [`input_clipboard`](#input_clipboard) | Parses the given text and inputs it into the application as if the clipboard was set to it. |
+| [`undo`](#undo) | Undoes the last action. |
+| [`redo`](#redo) | Redoes the last undone action. |
+| [`reset`](#reset) | Resets the calculator. |
+| [`input_clipboard`](#input_clipboard) | Inputs clipboard text, e.g. F3+C data. |
 
 ---
 
 ### `undo`
 
-Undoes the last action, as if the 'Undo' button is pressed.
+Undoes the last action, does the same as pressing the 'Undo' button in the UI.
 
 This command takes no parameters.
 
@@ -61,7 +61,7 @@ This command takes no parameters.
 
 ### `redo`
 
-Redoes the last undone action, as if the 'Redo' button is pressed.
+Redoes the last undone action, does the same as pressing the 'Redo' button in the UI.
 
 This command takes no parameters.
 
@@ -75,7 +75,7 @@ This command takes no parameters.
 
 ### `reset`
 
-Resets the application state, as if the 'Reset' button is pressed.
+Resets the application state, does the same as pressing the 'Reset' button in the UI.
 
 This command takes no parameters.
 
@@ -107,7 +107,3 @@ Parses the given text and inputs it into the application as if the clipboard was
 ```
 
 ---
-
-
-
-Process finished with exit code 0
